@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17324d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>متابعة الموقع — مشرف الكهرباء</title>
+<style>
+:root{--navy:#17324d;--navy2:#244b68;--teal:#16827e;--teal2:#0f6e6a;--bg:#f2f6f7;--paper:#fff;--ink:#21313c;--muted:#657580;--line:#dce5e9;--blue:#e8f2f8;--green:#e7f4ea;--green-t:#236438;--amber:#fff3d6;--amber-t:#875e00;--red:#fde8e5;--red-t:#9d3027;--shadow:0 6px 22px rgba(23,50,77,.07);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;padding-bottom:calc(86px + env(safe-area-inset-bottom))}button,input,select,textarea{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:14px 16px 16px;box-shadow:0 4px 16px rgba(13,37,57,.18)}.head-inner{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand-icon{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:24px}.eyebrow{font-size:12px;color:#c9dde8;margin:0 0 2px}.brand h1{font-size:19px;line-height:1.2;margin:0;font-weight:750}.brand p{margin:0}.header-actions{display:flex;gap:8px}.header-btn{width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:19px}.page-wrap{max-width:760px;margin:0 auto;padding:16px 14px 22px}.page{display:none}.page.active{display:block}.hero{padding:17px 17px 16px;background:linear-gradient(135deg,#e6f2f3,#fff);border:1px solid #d8e8e8;border-radius:var(--radius);margin-bottom:15px}.hero h2{font-size:20px;margin:0 0 6px;color:var(--navy)}.hero p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}.hero-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.btn{border:0;border-radius:13px;min-height:48px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--teal);color:#fff}.btn-primary:active{background:var(--teal2)}.btn-secondary{background:#eaf1f4;color:var(--navy)}.btn-quiet{background:transparent;color:var(--navy);border:1px solid var(--line)}.btn-danger{background:var(--red);color:var(--red-t)}.btn-small{min-height:40px;padding:8px 12px;border-radius:11px;font-size:14px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 17px}.metric{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 14px 13px;box-shadow:var(--shadow);min-height:94px}.metric-label{color:var(--muted);font-size:13px;line-height:1.4}.metric-value{font-size:25px;font-weight:800;color:var(--navy);margin-top:8px;line-height:1}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:13px 0;box-shadow:var(--shadow)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel h2{font-size:17px;color:var(--navy);margin:0}.muted{color:var(--muted);font-size:13px;line-height:1.55}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:14px;font-weight:700;color:#354955}.field .optional{font-weight:400;color:#7c8a92;font-size:12px}.field input,.field select,.field textarea,.search-input{width:100%;border:1px solid #cfdbe1;border-radius:12px;background:#fff;color:var(--ink);min-height:48px;padding:11px 12px;outline:none;font-size:16px}.field textarea{min-height:88px;resize:vertical;line-height:1.5}.field input:focus,.field select:focus,.field textarea:focus,.search-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,130,126,.12)}.field input[type=date]{direction:ltr;text-align:right}.form-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.form-actions .btn{flex:1}.hint{background:#f3f8fa;border-radius:11px;padding:10px 12px;color:var(--muted);font-size:13px;line-height:1.5;margin-top:9px}.progress-preview{display:flex;align-items:center;gap:8px;margin-top:3px}.progress-track{height:8px;flex:1;background:#e8eef1;border-radius:9px;overflow:hidden}.progress-fill{height:100%;background:var(--teal);border-radius:9px;width:0;transition:width .2s}.progress-text{min-width:42px;text-align:left;font-size:13px;font-weight:700;color:var(--navy)}.filters{display:flex;gap:8px;margin-bottom:12px}.filters>*{flex:1}.search-input{min-height:44px}.filter-select{max-width:145px;border:1px solid #cfdbe1;border-radius:12px;background:#fff;padding:9px;font-size:14px;color:var(--ink)}.record-list{display:grid;gap:10px}.record-card{border:1px solid var(--line);border-radius:15px;background:#fff;padding:14px;box-shadow:0 3px 14px rgba(23,50,77,.045)}.record-top{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}.record-title{font-weight:750;font-size:16px;color:var(--navy);line-height:1.45;overflow-wrap:anywhere}.record-date{font-size:12px;color:var(--muted);white-space:nowrap}.record-sub{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.5;overflow-wrap:anywhere}.record-note{margin-top:10px;border-radius:10px;background:#f4f7f8;padding:9px 10px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.record-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.chip{display:inline-flex;align-items:center;gap:4px;background:#f0f4f6;border-radius:100px;padding:5px 9px;font-size:12px;color:#40535f}.badge{display:inline-flex;align-items:center;border-radius:100px;padding:6px 10px;font-size:12px;font-weight:750;white-space:nowrap}.badge-green{background:var(--green);color:var(--green-t)}.badge-blue{background:var(--blue);color:#1e5579}.badge-amber{background:var(--amber);color:var(--amber-t)}.badge-red{background:var(--red);color:var(--red-t)}.badge-gray{background:#edf0f2;color:#59656d}.record-actions{display:flex;gap:8px;margin-top:12px}.record-actions .btn{flex:1}.empty{border:1px dashed #cbd8de;border-radius:14px;padding:22px 14px;text-align:center;color:var(--muted);line-height:1.6;background:#fbfcfd}.empty strong{display:block;color:var(--navy);margin-bottom:4px}.section-title{font-size:20px;color:var(--navy);margin:5px 0 4px}.section-sub{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.5}.storage-note{font-size:12px;color:var(--muted);line-height:1.55;margin:10px 3px}.bottom-nav{position:fixed;z-index:6;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.nav-btn{border:0;background:transparent;color:#72818b;border-radius:13px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:650}.nav-btn .ico{font-size:20px;line-height:1}.nav-btn.active{background:#e9f4f3;color:var(--teal2)}.toast{position:fixed;z-index:10;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,15px);background:#19364d;color:#fff;border-radius:12px;padding:11px 15px;box-shadow:var(--shadow);font-size:14px;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 28px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.backup-row{display:flex;gap:9px;flex-wrap:wrap}.backup-row .btn{flex:1}.small-print{font-size:11px;color:#7a8991;margin-top:12px;line-height:1.5}.required{color:#b33a32}
+@media(max-width:380px){.page-wrap{padding-left:10px;padding-right:10px}.panel{padding:13px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.metrics{gap:8px}.metric{padding:12px;min-height:88px}.metric-value{font-size:23px}.hero{padding:15px}.brand h1{font-size:17px}}
+@media(min-width:620px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{min-height:105px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">⚡</div>
+      <div><p class="eyebrow">مشرف الكهرباء</p><h1>متابعة الموقع</h1></div>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" id="backupTop" type="button" aria-label="تنزيل نسخة احتياطية" title="نسخة احتياطية">⬇</button>
+    </div>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <section class="page active" id="page-home" aria-labelledby="homeTitle">
+    <div class="hero">
+      <h2 id="homeTitle">تسجيل سريع وواضح</h2>
+      <p>سجّل أهم عمل اليوم فقط. أضف متابعة منفصلة عندما يوجد معوق أو فحص أو مادة تحتاج إجراءً.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-go="daily">＋ تسجيل عمل</button>
+        <button class="btn btn-secondary" type="button" data-go="follow">＋ إضافة متابعة</button>
+      </div>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <section class="panel">
+      <div class="panel-head"><h2>آخر الأعمال</h2><button class="btn btn-quiet btn-small" type="button" data-go="daily">عرض الكل</button></div>
+      <div class="record-list" id="homeDaily"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>أمور تحتاج متابعة</h2><button class="btn btn-quiet btn-small" type="button" data-go="follow">عرض الكل</button></div>
+      <div class="record-list" id="homeFollow"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>نسخ البيانات أو استعادتها</h2></div>
+      <p class="muted">تُحفظ البيانات في هذا المتصفح على هذا الجهاز فقط. نزّل نسخة احتياطية بانتظام لنقلها أو استعادتها.</p>
+      <div class="backup-row">
+        <button class="btn btn-secondary" id="backupBtn" type="button">نسخة احتياطية JSON</button>
+        <button class="btn btn-quiet" id="exportDailyCsv" type="button">تنزيل الأعمال CSV</button>
+        <button class="btn btn-quiet" id="exportFollowCsv" type="button">تنزيل المتابعة CSV</button>
+        <button class="btn btn-quiet" id="restoreBtn" type="button">استعادة نسخة</button>
+        <input id="restoreFile" class="hidden" type="file" accept="application/json,.json">
+      </div>
+      <p class="small-print">لا تُرسل هذه الصفحة بياناتك إلى أي خادم؛ التخزين محلي في المتصفح.</p>
+    </section>
+  </section>
+
+  <section class="page" id="page-daily" aria-labelledby="dailyTitle">
+    <h2 class="section-title" id="dailyTitle">سجل الأعمال اليومية</h2>
+    <p class="section-sub">اكتب النشاط والحالة. الكميات والعمال والساعات اختيارية. التقدم يظهر تلقائيًا عند إدخال الكمية المخططة والمنفذة.</p>
+    <section class="panel">
+      <div class="panel-head"><h2 id="dailyFormTitle">عمل جديد</h2></div>
+      <form id="dailyForm">
+        <div class="form-grid">
+          <div class="field"><label for="dDate">التاريخ <span class="required">*</span></label><input id="dDate" name="date" type="date" required></div>
+          <div class="field"><label for="dProject">المشروع / الموقع</label><input id="dProject" name="project" type="text" maxlength="100" placeholder="مثال: مشروع كذا — المنطقة A"></div>
+          <div class="field"><label for="dSystem">النظام</label><select id="dSystem" name="system"></select></div>
+          <div class="field"><label for="dStatus">حالة العمل <span class="required">*</span></label><select id="dStatus" name="status" required></select></div>
+          <div class="field full"><label for="dActivity">النشاط المنفذ <span class="required">*</span></label><textarea id="dActivity" name="activity" maxlength="500" required placeholder="اكتب باختصار ما تم إنجازه اليوم"></textarea></div>
+          <div class="field"><label for="dUnit">الوحدة <span class="optional">اختياري</span></label><select id="dUnit" name="unit"></select></div>
+          <div class="field"><label for="dWorkers">عدد العمال <span class="optional">اختياري</span></label><input id="dWorkers" name="workers" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="dPlanned">الكمية المخططة <span class="optional">اختياري</span></label><input id="dPlanned" name="planned" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="dActual">الكمية المنفذة <span class="optional">اختياري</span></label><input id="dActual" name="actual" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="dHours">ساعات العمل الإجمالية <span class="optional">اختياري</span></label><input id="dHours" name="hours" type="number" min="0" step="0.25" inputmode="decimal" placeholder="مثال: 8"></div>
+          <div class="field full" id="progressBox"><label>نسبة الإنجاز المحسوبة</label><div class="progress-preview"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="progress-text" id="progressText">—</span></div></div>
+          <div class="field full"><label for="dNote">ملاحظة سريعة <span class="optional">مواد، فحص، أو عائق</span></label><textarea id="dNote" name="note" maxlength="500" placeholder="اتركها فارغة إذا لا توجد ملاحظة"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="saveDaily">حفظ العمل</button>
+          <button class="btn btn-quiet hidden" type="button" id="cancelDailyEdit">إلغاء التعديل</button>
+        </div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>السجلات المحفوظة</h2><span class="muted" id="dailyCount"></span></div>
+      <div class="filters"><input class="search-input" id="dailySearch" type="search" placeholder="ابحث في الأعمال"><select class="filter-select" id="dailyFilter" aria-label="تصفية حسب الحالة"></select></div>
+      <div class="record-list" id="dailyList"></div>
+    </section>
+  </section>
+
+  <section class="page" id="page-follow" aria-labelledby="followTitle">
+    <h2 class="section-title" id="followTitle">المتابعة</h2>
+    <p class="section-sub">لا تستخدم هذه الورقة إلا للأمر الذي يحتاج متابعة: معوق، مادة، أو فحص.</p>
+    <section class="panel">
+      <div class="panel-head"><h2 id="followFormTitle">متابعة جديدة</h2></div>
+      <form id="followForm">
+        <div class="form-grid">
+          <div class="field"><label for="fDate">تاريخ التسجيل <span class="required">*</span></label><input id="fDate" name="date" type="date" required></div>
+          <div class="field"><label for="fProject">المشروع / الموقع</label><input id="fProject" name="project" type="text" maxlength="100" placeholder="اسم المشروع أو المنطقة"></div>
+          <div class="field"><label for="fType">نوع المتابعة</label><select id="fType" name="type"></select></div>
+          <div class="field"><label for="fStatus">الحالة</label><select id="fStatus" name="status"></select></div>
+          <div class="field full"><label for="fDetails">المشكلة أو المطلوب <span class="required">*</span></label><textarea id="fDetails" name="details" maxlength="500" required placeholder="ما المطلوب؟"></textarea></div>
+          <div class="field"><label for="fOwner">المسؤول</label><input id="fOwner" name="owner" type="text" maxlength="100" placeholder="اسم المسؤول"></div>
+          <div class="field"><label for="fDue">موعد المتابعة</label><input id="fDue" name="due" type="date"></div>
+          <div class="field full"><label for="fNote">ملاحظة / نتيجة</label><textarea id="fNote" name="note" maxlength="500" placeholder="تحديث مختصر عند المتابعة"></textarea></div>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit" id="saveFollow">حفظ المتابعة</button><button class="btn btn-quiet hidden" type="button" id="cancelFollowEdit">إلغاء التعديل</button></div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>قائمة المتابعة</h2><span class="muted" id="followCount"></span></div>
+      <div class="filters"><input class="search-input" id="followSearch" type="search" placeholder="ابحث في المتابعات"><select class="filter-select" id="followFilter" aria-label="تصفية المتابعة"></select></div>
+      <div class="record-list" id="followList"></div>
+    </section>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <button class="nav-btn active" type="button" data-page="home"><span class="ico">⌂</span><span>الرئيسية</span></button>
+  <button class="nav-btn" type="button" data-page="daily"><span class="ico">＋</span><span>سجل يومي</span></button>
+  <button class="nav-btn" type="button" data-page="follow"><span class="ico">✓</span><span>متابعة</span></button>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const KEY = 'arena_electrical_supervisor_mobile_v1';
+  const options = {
+    systems: ['إنارة','قوى ومخارج','لوحات كهربائية','كابلات','تمديدات','تأريض','تيار خفيف','إنذار حريق','اختبارات وتشغيل','مولدات','محولات','أخرى'],
+    units: ['عدد','نقطة','متر','متر طولي','مجموعة','لوحة','دائرة','أخرى'],
+    dailyStatuses: ['مخطط','جارٍ التنفيذ','مكتمل','متأخر','متوقف'],
+    followTypes: ['معوق / مشكلة','مواد / معدات','فحص / استلام','أخرى'],
+    followStatuses: ['مفتوح','قيد المتابعة','مكتمل','ملغي']
+  };
+  const emptyState = { daily: [], followups: [] };
+  let state = loadState();
+  let toastTimer;
+
+  function loadState() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (parsed && Array.isArray(parsed.daily) && Array.isArray(parsed.followups)) return parsed;
+    } catch (e) { console.warn('تعذر قراءة التخزين المحلي', e); }
+    return structuredCloneSafe(emptyState);
+  }
+  function structuredCloneSafe(value) { return JSON.parse(JSON.stringify(value)); }
+  function saveState() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      renderAll();
+      return true;
+    } catch (e) {
+      showToast('تعذر الحفظ في هذا المتصفح. نزّل نسخة احتياطية أو أفرغ مساحة.');
+      return false;
+    }
+  }
+  function todayLocal() {
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0,10);
+  }
+  function id() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return Date.now().toString(36) + Math.random().toString(36).slice(2,9);
+  }
+  function showToast(message) {
+    const t = document.getElementById('toast');
+    t.textContent = message;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  function esc(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+  function num(value) { const n = Number(value); return Number.isFinite(n) ? n : 0; }
+  function progress(record) {
+    const target = num(record.planned);
+    if (!record.planned || target <= 0 || record.actual === '') return null;
+    return Math.round((num(record.actual) / target) * 100);
+  }
+  function fmtDate(value) {
+    if (!value) return 'بدون تاريخ';
+    const d = new Date(value + 'T00:00:00');
+    if (Number.isNaN(d.getTime())) return value;
+    return new Intl.DateTimeFormat('ar-SA', { day:'numeric', month:'short', year:'numeric' }).format(d);
+  }
+  function fmtNum(value, decimals=0) {
+    return new Intl.NumberFormat('en-US', { maximumFractionDigits:decimals }).format(num(value));
+  }
+  function populateSelect(id, list, placeholder) {
+    const el = document.getElementById(id);
+    el.replaceChildren();
+    if (placeholder) {
+      const empty = document.createElement('option'); empty.value = ''; empty.textContent = placeholder; el.append(empty);
+    }
+    list.forEach(value => { const opt = document.createElement('option'); opt.value = value; opt.textContent = value; el.append(opt); });
+  }
+  populateSelect('dSystem', options.systems, 'اختر النظام (اختياري)');
+  populateSelect('dUnit', options.units, 'اختر الوحدة (اختياري)');
+  populateSelect('dStatus', options.dailyStatuses, null);
+  populateSelect('fType', options.followTypes, null);
+  populateSelect('fStatus', options.followStatuses, null);
+  populateSelect('dailyFilter', ['الكل', ...options.dailyStatuses], null);
+  populateSelect('followFilter', ['الكل', ...options.followStatuses], null);
+  document.getElementById('dailyFilter').value = 'الكل';
+  document.getElementById('followFilter').value = 'الكل';
+
+  function go(page) {
+    document.querySelectorAll('.page').forEach(el => el.classList.toggle('active', el.id === 'page-' + page));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.toggle('active', el.dataset.page === page));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (page === 'daily') setTimeout(() => document.getElementById('dActivity').focus({preventScroll:true}), 180);
+    if (page === 'follow') setTimeout(() => document.getElementById('fDetails').focus({preventScroll:true}), 180);
+  }
+  document.querySelectorAll('[data-page]').forEach(btn => btn.addEventListener('click', () => go(btn.dataset.page)));
+  document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => go(btn.dataset.go)));
+
+  const dailyForm = document.getElementById('dailyForm');
+  const followForm = document.getElementById('followForm');
+  function resetDaily() {
+    dailyForm.reset(); dailyForm.dataset.editing = '';
+    document.getElementById('dDate').value = todayLocal();
+    document.getElementById('dStatus').value = 'جارٍ التنفيذ';
+    document.getElementById('dailyFormTitle').textContent = 'عمل جديد';
+    document.getElementById('saveDaily').textContent = 'حفظ العمل';
+    document.getElementById('cancelDailyEdit').classList.add('hidden');
+    updateProgressPreview();
+  }
+  function resetFollow() {
+    followForm.reset(); followForm.dataset.editing = '';
+    document.getElementById('fDate').value = todayLocal();
+    document.getElementById('fStatus').value = 'مفتوح';
+    document.getElementById('followFormTitle').textContent = 'متابعة جديدة';
+    document.getElementById('saveFollow').textContent = 'حفظ المتابعة';
+    document.getElementById('cancelFollowEdit').classList.add('hidden');
+  }
+  resetDaily(); resetFollow();
+
+  function updateProgressPreview() {
+    const planned = Number(document.getElementById('dPlanned').value);
+    const actualText = document.getElementById('dActual').value;
+    const text = document.getElementById('progressText');
+    const fill = document.getElementById('progressFill');
+    if (!planned || planned <= 0 || actualText === '') {
+      text.textContent = '—'; fill.style.width = '0%'; return;
+    }
+    const value = Math.round((Number(actualText) / planned) * 100);
+    text.textContent = value + '%'; fill.style.width = Math.max(0, Math.min(100, value)) + '%';
+  }
+  document.getElementById('dPlanned').addEventListener('input', updateProgressPreview);
+  document.getElementById('dActual').addEventListener('input', updateProgressPreview);
+
+  dailyForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const fd = new FormData(dailyForm);
+    const existing = dailyForm.dataset.editing;
+    const record = {
+      id: existing || id(), date: fd.get('date') || todayLocal(), project: fd.get('project').trim(),
+      system: fd.get('system'), activity: fd.get('activity').trim(), unit: fd.get('unit'),
+      planned: fd.get('planned'), actual: fd.get('actual'), status: fd.get('status'),
+      workers: fd.get('workers'), hours: fd.get('hours'), note: fd.get('note').trim(), updatedAt: Date.now()
+    };
+    if (!record.activity) { showToast('اكتب ملخص العمل أولًا.'); return; }
+    if (existing) state.daily = state.daily.map(item => item.id === existing ? record : item);
+    else state.daily.unshift(record);
+    if (saveState()) { resetDaily(); showToast(existing ? 'تم تحديث العمل.' : 'تم حفظ العمل.'); go('daily'); }
+  });
+  document.getElementById('cancelDailyEdit').addEventListener('click', resetDaily);
+
+  followForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const fd = new FormData(followForm);
+    const existing = followForm.dataset.editing;
+    const record = {
+      id: existing || id(), date: fd.get('date') || todayLocal(), project: fd.get('project').trim(),
+      type: fd.get('type'), details: fd.get('details').trim(), owner: fd.get('owner').trim(),
+      due: fd.get('due'), status: fd.get('status'), note: fd.get('note').trim(), updatedAt: Date.now()
+    };
+    if (!record.details) { showToast('اكتب المشكلة أو المطلوب أولًا.'); return; }
+    if (existing) state.followups = state.followups.map(item => item.id === existing ? record : item);
+    else state.followups.unshift(record);
+    if (saveState()) { resetFollow(); showToast(existing ? 'تم تحديث المتابعة.' : 'تم حفظ المتابعة.'); go('follow'); }
+  });
+  document.getElementById('cancelFollowEdit').addEventListener('click', resetFollow);
+
+  function statusClass(status) {
+    if (status === 'مكتمل') return 'badge-green';
+    if (status === 'جارٍ التنفيذ' || status === 'قيد المتابعة') return 'badge-blue';
+    if (status === 'متأخر' || status === 'مفتوح') return 'badge-red';
+    if (status === 'متوقف' || status === 'ملغي') return 'badge-gray';
+    return 'badge-amber';
+  }
+  function emptyBox(title, message) {
+    const box = document.createElement('div'); box.className = 'empty';
+    const strong = document.createElement('strong'); strong.textContent = title;
+    const span = document.createElement('span'); span.textContent = message;
+    box.append(strong, span); return box;
+  }
+  function addButton(container, label, cls, action) {
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'btn btn-small ' + cls; button.textContent = label; button.addEventListener('click', action); container.append(button); return button;
+  }
+  function makeDailyCard(record) {
+    const card = document.createElement('article'); card.className = 'record-card';
+    const top = document.createElement('div'); top.className = 'record-top';
+    const titleEl = document.createElement('div'); titleEl.className = 'record-title'; titleEl.textContent = record.activity || 'عمل بدون وصف';
+    const badge = document.createElement('span'); badge.className = 'badge ' + statusClass(record.status); badge.textContent = record.status || 'بدون حالة';
+    top.append(titleEl, badge); card.append(top);
+    const sub = document.createElement('div'); sub.className = 'record-sub'; sub.textContent = [fmtDate(record.date), record.project, record.system].filter(Boolean).join(' · '); card.append(sub);
+    const p = progress(record);
+    if (p !== null) {
+      const meta = document.createElement('div'); meta.className = 'record-meta';
+      const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = `الإنجاز ${p}%`;
+      const qty = document.createElement('span'); qty.className = 'chip'; qty.textContent = `${fmtNum(record.actual)} / ${fmtNum(record.planned)} ${record.unit || ''}`.trim();
+      meta.append(chip, qty); card.append(meta);
+    }
+    const extras = [];
+    if (record.workers) extras.push(`العمال: ${fmtNum(record.workers)}`);
+    if (record.hours) extras.push(`الساعات: ${fmtNum(record.hours,2)}`);
+    if (extras.length) { const meta = document.createElement('div'); meta.className = 'record-meta'; extras.forEach(text => {const chip=document.createElement('span');chip.className='chip';chip.textContent=text;meta.append(chip);});card.append(meta); }
+    if (record.note) { const note = document.createElement('div'); note.className = 'record-note'; note.textContent = record.note; card.append(note); }
+    const actions = document.createElement('div'); actions.className = 'record-actions';
+    addButton(actions, 'تعديل', 'btn-secondary', () => editDaily(record.id));
+    addButton(actions, 'حذف', 'btn-danger', () => deleteDaily(record.id));
+    card.append(actions); return card;
+  }
+  function makeFollowCard(record) {
+    const card = document.createElement('article'); card.className = 'record-card';
+    const top = document.createElement('div'); top.className = 'record-top';
+    const titleEl = document.createElement('div'); titleEl.className = 'record-title'; titleEl.textContent = record.details || 'متابعة';
+    const badge = document.createElement('span'); badge.className = 'badge ' + statusClass(record.status); badge.textContent = record.status || 'مفتوح';
+    top.append(titleEl,badge); card.append(top);
+    const duePast = record.due && record.due < todayLocal() && !['مكتمل','ملغي'].includes(record.status);
+    const sub = document.createElement('div'); sub.className = 'record-sub';
+    sub.textContent = [record.type, record.project, record.owner ? 'المسؤول: ' + record.owner : '', record.due ? (duePast ? 'متأخر · ' : 'موعد: ') + fmtDate(record.due) : ''].filter(Boolean).join(' · ');
+    card.append(sub);
+    if (record.note) { const note=document.createElement('div');note.className='record-note';note.textContent=record.note;card.append(note); }
+    const actions=document.createElement('div');actions.className='record-actions';
+    addButton(actions,'تعديل','btn-secondary',()=>editFollow(record.id));
+    addButton(actions,'حذف','btn-danger',()=>deleteFollow(record.id));
+    card.append(actions); return card;
+  }
+  function editDaily(recordId) {
+    const r = state.daily.find(item => item.id === recordId); if (!r) return;
+    go('daily'); dailyForm.dataset.editing = r.id;
+    document.getElementById('dailyFormTitle').textContent = 'تعديل العمل';
+    document.getElementById('saveDaily').textContent = 'حفظ التعديل';
+    document.getElementById('cancelDailyEdit').classList.remove('hidden');
+    for (const [key,id] of Object.entries({date:'dDate',project:'dProject',system:'dSystem',activity:'dActivity',unit:'dUnit',planned:'dPlanned',actual:'dActual',status:'dStatus',workers:'dWorkers',hours:'dHours',note:'dNote'})) document.getElementById(id).value = r[key] ?? '';
+    updateProgressPreview(); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function editFollow(recordId) {
+    const r = state.followups.find(item => item.id === recordId); if (!r) return;
+    go('follow'); followForm.dataset.editing = r.id;
+    document.getElementById('followFormTitle').textContent = 'تعديل المتابعة';
+    document.getElementById('saveFollow').textContent = 'حفظ التعديل';
+    document.getElementById('cancelFollowEdit').classList.remove('hidden');
+    for (const [key,id] of Object.entries({date:'fDate',project:'fProject',type:'fType',details:'fDetails',owner:'fOwner',due:'fDue',status:'fStatus',note:'fNote'})) document.getElementById(id).value = r[key] ?? '';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function deleteDaily(recordId) {
+    if (!confirm('هل تريد حذف هذا العمل؟')) return;
+    state.daily = state.daily.filter(item => item.id !== recordId); saveState(); showToast('تم الحذف.');
+  }
+  function deleteFollow(recordId) {
+    if (!confirm('هل تريد حذف هذه المتابعة؟')) return;
+    state.followups = state.followups.filter(item => item.id !== recordId); saveState(); showToast('تم الحذف.');
+  }
+
+  function renderDaily() {
+    const list = document.getElementById('dailyList'); list.replaceChildren();
+    const query = document.getElementById('dailySearch').value.trim().toLowerCase();
+    const filter = document.getElementById('dailyFilter').value;
+    const rows = [...state.daily].sort((a,b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt || 0) - (a.updatedAt || 0))
+      .filter(r => (!query || [r.project,r.system,r.activity,r.note].join(' ').toLowerCase().includes(query)) && (filter === 'الكل' || r.status === filter));
+    document.getElementById('dailyCount').textContent = `${state.daily.length} سجل`;
+    if (!rows.length) { list.append(emptyBox(state.daily.length ? 'لا توجد نتائج' : 'لا توجد أعمال مسجلة', state.daily.length ? 'جرّب تغيير البحث أو الحالة.' : 'اضغط «تسجيل عمل» لإضافة أول نشاط.')); return; }
+    rows.forEach(r => list.append(makeDailyCard(r)));
+  }
+  function renderFollow() {
+    const list = document.getElementById('followList'); list.replaceChildren();
+    const query = document.getElementById('followSearch').value.trim().toLowerCase();
+    const filter = document.getElementById('followFilter').value;
+    const rows = [...state.followups].sort((a,b) => (a.due || a.date || '').localeCompare(b.due || b.date || '') || (b.updatedAt || 0) - (a.updatedAt || 0))
+      .filter(r => (!query || [r.project,r.type,r.details,r.owner,r.note].join(' ').toLowerCase().includes(query)) && (filter === 'الكل' || r.status === filter));
+    document.getElementById('followCount').textContent = `${state.followups.length} متابعة`;
+    if (!rows.length) { list.append(emptyBox(state.followups.length ? 'لا توجد نتائج' : 'لا توجد متابعات', state.followups.length ? 'جرّب تغيير البحث أو الحالة.' : 'استخدم هذه الصفحة فقط عند وجود شيء يحتاج إلى إجراء.')); return; }
+    rows.forEach(r => list.append(makeFollowCard(r)));
+  }
+  function metricCard(label, value) {
+    const card=document.createElement('div');card.className='metric';
+    const l=document.createElement('div');l.className='metric-label';l.textContent=label;
+    const v=document.createElement('div');v.className='metric-value';v.textContent=value;
+    card.append(l,v);return card;
+  }
+  function renderDashboard() {
+    const metrics = document.getElementById('metrics'); metrics.replaceChildren();
+    const validProgress = state.daily.map(progress).filter(v => v !== null);
+    const avg = validProgress.length ? Math.round(validProgress.reduce((a,b)=>a+b,0)/validProgress.length) + '%' : '—';
+    const active = state.followups.filter(r => ['مفتوح','قيد المتابعة'].includes(r.status)).length;
+    const overdue = state.followups.filter(r => r.due && r.due < todayLocal() && !['مكتمل','ملغي'].includes(r.status)).length;
+    const hours = state.daily.reduce((s,r)=>s+num(r.hours),0);
+    const values = [
+      ['أعمال مسجلة', fmtNum(state.daily.length)],
+      ['مكتملة', fmtNum(state.daily.filter(r=>r.status==='مكتمل').length)],
+      ['قيد التنفيذ', fmtNum(state.daily.filter(r=>r.status==='جارٍ التنفيذ').length)],
+      ['متأخرة', fmtNum(state.daily.filter(r=>r.status==='متأخر').length)],
+      ['متوسط الإنجاز', avg],
+      ['متابعات مفتوحة أو جارية', fmtNum(active)],
+      ['متابعات متأخرة', fmtNum(overdue)],
+      ['ساعات العمل', fmtNum(hours,2)]
+    ];
+    values.forEach(([label,value])=>metrics.append(metricCard(label,value)));
+    const homeDaily=document.getElementById('homeDaily');homeDaily.replaceChildren();
+    const recent=[...state.daily].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,3);
+    if (!recent.length) homeDaily.append(emptyBox('ابدأ بسجل بسيط','لن تحتاج إلى إدخال أسماء كل عامل أو كل حركة مواد.'));
+    else recent.forEach(r=>homeDaily.append(makeDailyCard(r)));
+    const homeFollow=document.getElementById('homeFollow');homeFollow.replaceChildren();
+    const follow=[...state.followups].filter(r=>!['مكتمل','ملغي'].includes(r.status)).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,3);
+    if (!follow.length) homeFollow.append(emptyBox('لا توجد متابعات مفتوحة','هذا القسم اختياري ويُستخدم عند الحاجة فقط.'));
+    else follow.forEach(r=>homeFollow.append(makeFollowCard(r)));
+  }
+  function renderAll() { renderDashboard(); renderDaily(); renderFollow(); }
+  document.getElementById('dailySearch').addEventListener('input', renderDaily);
+  document.getElementById('dailyFilter').addEventListener('change', renderDaily);
+  document.getElementById('followSearch').addEventListener('input', renderFollow);
+  document.getElementById('followFilter').addEventListener('change', renderFollow);
+
+  function exportBackup() {
+    const payload = { app:'متابعة الموقع — مشرف الكهرباء', version:1, exportedAt:new Date().toISOString(), data:state };
+    const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'نسخة_متابعة_الكهرباء_' + todayLocal() + '.json';
+    document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+    showToast('بدأ تنزيل النسخة الاحتياطية.');
+  }
+  function csvCell(value) {
+    const text = String(value ?? '');
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+  function exportCsv(filename, headers, rows) {
+    const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename + '_' + todayLocal() + '.csv';
+    document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+    showToast('بدأ تنزيل ملف CSV.');
+  }
+  document.getElementById('exportDailyCsv').addEventListener('click', () => {
+    const headers = ['التاريخ','المشروع / الموقع','النظام','النشاط المنفذ','الوحدة','الكمية المخططة','الكمية المنفذة','نسبة الإنجاز','حالة العمل','عدد العمال','ساعات العمل','ملاحظة'];
+    const rows = state.daily.map(r => [r.date,r.project,r.system,r.activity,r.unit,r.planned,r.actual,progress(r) === null ? '' : progress(r) + '%',r.status,r.workers,r.hours,r.note]);
+    exportCsv('سجل_الأعمال_اليومية', headers, rows);
+  });
+  document.getElementById('exportFollowCsv').addEventListener('click', () => {
+    const headers = ['تاريخ التسجيل','المشروع / الموقع','نوع المتابعة','المشكلة أو المطلوب','المسؤول','موعد المتابعة','الحالة','ملاحظة / نتيجة'];
+    const rows = state.followups.map(r => [r.date,r.project,r.type,r.details,r.owner,r.due,r.status,r.note]);
+    exportCsv('سجل_المتابعة', headers, rows);
+  });
+  document.getElementById('backupBtn').addEventListener('click', exportBackup);
+  document.getElementById('backupTop').addEventListener('click', exportBackup);
+  document.getElementById('restoreBtn').addEventListener('click', ()=>document.getElementById('restoreFile').click());
+  document.getElementById('restoreFile').addEventListener('change', async event => {
+    const file = event.target.files && event.target.files[0]; if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const data = parsed.data || parsed;
+      if (!Array.isArray(data.daily) || !Array.isArray(data.followups)) throw new Error('invalid backup');
+      if (!confirm('سيتم استبدال البيانات الحالية ببيانات النسخة الاحتياطية. هل تريد المتابعة؟')) return;
+      state = {daily:data.daily, followups:data.followups};
+      if (saveState()) showToast('تمت استعادة البيانات.');
+    } catch (e) { showToast('تعذر قراءة الملف. اختر نسخة JSON صادرة من هذه الصفحة.'); }
+    finally { event.target.value=''; }
+  });
+  renderAll();
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+})();
+</script>
+</body>
+</html>
