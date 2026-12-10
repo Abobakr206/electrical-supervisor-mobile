@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16324a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>مشرف الكهرباء | متابعة المشاريع</title>
+<style>
+:root{--navy:#16324a;--navy2:#244b68;--teal:#13847c;--teal2:#0d706a;--bg:#f2f6f8;--paper:#fff;--ink:#21323d;--muted:#687a85;--line:#dbe5e9;--pale:#eaf2f7;--green:#e5f3e9;--green-t:#23643a;--amber:#fff2d4;--amber-t:#805600;--red:#fde8e5;--red-t:#9b2f28;--blue:#e5f1f9;--blue-t:#255c82;--purple:#eee9f9;--purple-t:#57428b;--shadow:0 5px 18px rgba(22,50,74,.07);--radius:17px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app-header{background:linear-gradient(130deg,#16324a,#22516b);color:#fff;padding:13px 15px 15px;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px rgba(10,32,48,.16)}.head-inner{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:43px;height:43px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:23px}.brand small{display:block;color:#c7dce7;font-size:11px;margin-bottom:2px}.brand h1{font-size:17px;margin:0;line-height:1.2}.head-actions{display:flex;gap:7px}.icon-btn{width:42px;height:42px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);color:#fff;border-radius:13px;font-size:18px}
+.wrap{max-width:1000px;margin:auto;padding:14px 13px 24px}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(135deg,#e4f2f2,#fff);border:1px solid #d5e7e7;border-radius:var(--radius);padding:17px;margin-bottom:14px}.hero h2{font-size:20px;color:var(--navy);margin:0 0 5px}.hero p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}.hero-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.hero-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.section-title{font-size:20px;color:var(--navy);margin:3px 0 4px}.section-sub{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 13px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin:12px 0;box-shadow:var(--shadow)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel h2{font-size:16px;color:var(--navy);margin:0}.muted{font-size:13px;color:var(--muted);line-height:1.55}.btn{border:0;border-radius:12px;min-height:46px;padding:10px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{background:var(--teal);color:#fff}.btn-primary:active{background:var(--teal2)}.btn-secondary{background:#eaf1f5;color:var(--navy)}.btn-outline{background:#fff;border:1px solid var(--line);color:var(--navy)}.btn-danger{background:var(--red);color:var(--red-t)}.btn-sm{min-height:38px;padding:7px 11px;font-size:13px;border-radius:10px}.btn-wide{width:100%}
+.filters-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.control{width:100%;min-height:46px;border:1px solid #ccd9df;border-radius:12px;background:#fff;color:var(--ink);padding:10px 11px;font-size:16px;outline:none}.control:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(19,132,124,.12)}.control[type=date]{direction:ltr;text-align:right}.control-area{min-height:88px;resize:vertical;line-height:1.5}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}.field label{font-weight:700;font-size:13px;color:#344b59}.optional{font-weight:400;color:#7b8990;font-size:11px}.calc-box{border:1px dashed #bdd7d7;background:#f2f9f8;border-radius:12px;min-height:46px;padding:10px 12px;display:flex;align-items:center;gap:9px;color:var(--teal2);font-weight:800}.calc-box small{font-weight:500;color:var(--muted)}.form-actions{display:flex;gap:8px;margin-top:13px}.form-actions .btn{flex:1}.form-note{margin:10px 0 0;background:#f4f8fa;color:var(--muted);font-size:12px;line-height:1.5;padding:10px 11px;border-radius:10px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 14px}.metric{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;min-height:90px;box-shadow:var(--shadow)}.metric-label{font-size:12px;line-height:1.4;color:var(--muted)}.metric-value{font-size:24px;font-weight:850;color:var(--navy);margin-top:8px;line-height:1}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 13px}.module-card{border:1px solid var(--line);background:#fff;border-radius:15px;text-align:right;padding:12px;min-height:82px;color:var(--ink);box-shadow:0 3px 12px rgba(22,50,74,.04)}.module-card.active{border-color:var(--teal);box-shadow:0 0 0 2px rgba(19,132,124,.12);background:#f6fbfb}.module-ico{font-size:20px;margin-bottom:4px}.module-name{font-weight:800;color:var(--navy);font-size:14px}.module-count{font-size:11px;color:var(--muted);margin-top:3px}
+.record-list{display:grid;gap:9px}.record-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:0 3px 12px rgba(22,50,74,.045)}.record-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}.record-title{font-weight:800;color:var(--navy);line-height:1.45;overflow-wrap:anywhere}.record-sub{color:var(--muted);font-size:12px;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}.badge{display:inline-flex;align-items:center;white-space:nowrap;border-radius:100px;padding:5px 9px;font-size:11px;font-weight:800;background:#eef2f4;color:#53616a}.badge-green{background:var(--green);color:var(--green-t)}.badge-blue{background:var(--blue);color:var(--blue-t)}.badge-amber{background:var(--amber);color:var(--amber-t)}.badge-red{background:var(--red);color:var(--red-t)}.badge-purple{background:var(--purple);color:var(--purple-t)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.chip{background:#f1f5f6;color:#435662;border-radius:100px;padding:5px 8px;font-size:11px}.record-note{background:#f4f7f8;border-radius:9px;padding:9px;margin-top:9px;font-size:12px;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}.record-actions{display:flex;gap:7px;margin-top:10px}.record-actions .btn{flex:1}.empty{padding:20px 12px;border:1px dashed #cbd9de;background:#fbfcfd;border-radius:13px;text-align:center;color:var(--muted);line-height:1.55}.empty strong{display:block;color:var(--navy);margin-bottom:3px}
+.chart-grid{display:grid;grid-template-columns:1fr;gap:11px}.chart-row{display:grid;grid-template-columns:88px 1fr 32px;align-items:center;gap:8px;margin:9px 0;font-size:12px}.chart-track{height:10px;background:#edf2f4;border-radius:100px;overflow:hidden}.chart-fill{height:100%;border-radius:100px;background:var(--teal)}.chart-fill.red{background:#d96d60}.chart-fill.blue{background:#6397bc}.trend{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:130px;padding:6px 2px 0}.trend-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}.trend-bar-wrap{height:91px;width:100%;display:flex;align-items:flex-end;justify-content:center}.trend-bar{width:min(28px,80%);min-height:3px;background:linear-gradient(180deg,#25a79a,#137b79);border-radius:7px 7px 3px 3px}.trend-label{font-size:10px;color:var(--muted);white-space:nowrap}.trend-value{font-size:10px;color:var(--navy);font-weight:700}
+.report-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.report-list{display:grid;gap:8px}.report-row{padding:10px 11px;background:#f8fafb;border:1px solid #e5ecef;border-radius:11px}.report-row strong{display:block;color:var(--navy);font-size:13px}.report-row span{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:3px}.privacy{background:#eff6fa;border:1px solid #d7e7ef;color:#425a69;padding:12px;border-radius:12px;font-size:12px;line-height:1.55}.danger-zone{border:1px solid #f1d3cf;background:#fffafa}.toast{position:fixed;z-index:30;bottom:calc(75px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,16px);background:#19364d;color:#fff;border-radius:12px;padding:11px 15px;box-shadow:var(--shadow);font-size:13px;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 24px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:7px 9px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav-btn{border:0;background:transparent;color:#71818a;border-radius:12px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700}.nav-btn .ico{font-size:19px;line-height:1}.nav-btn.active{background:#e8f4f2;color:var(--teal2)}.hidden{display:none!important}.required{color:#be483d}.save-note{font-size:11px;color:var(--muted);margin-top:8px}.date-label{direction:ltr}
+#printArea{display:none}
+@media(max-width:390px){.wrap{padding-left:10px;padding-right:10px}.panel{padding:12px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.metrics{gap:7px}.metric{padding:10px;min-height:83px}.metric-value{font-size:22px}.filters-row{grid-template-columns:1fr}.hero{padding:14px}.module-grid{gap:7px}}
+@media(min-width:680px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr 1fr}.module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body{background:#fff!important;padding:0!important;color:#111!important}.app-header,.bottom-nav,.wrap{display:none!important}#printArea{display:block!important;padding:18mm!important;font-family:Arial,sans-serif;direction:rtl;color:#111}#printArea h1{font-size:20px;margin:0 0 5px}#printArea .print-meta{font-size:11px;color:#444;border-bottom:1px solid #aaa;padding-bottom:8px;margin-bottom:12px}#printArea .print-record{page-break-inside:avoid;border:1px solid #bbb;border-radius:7px;padding:9px 11px;margin:0 0 8px}#printArea .print-record h3{font-size:13px;margin:0 0 5px}#printArea .print-record p{font-size:10px;line-height:1.55;margin:3px 0;white-space:pre-wrap}#printArea .print-columns{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px}.print-footer{font-size:10px;color:#555;margin-top:15px}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<header class="app-header"><div class="head-inner">
+  <div class="brand"><div class="brand-mark">⚡</div><div><small>مشرف الكهرباء</small><h1>إدارة ومتابعة المشروع</h1></div></div>
+  <div class="head-actions"><button class="icon-btn" id="quickBackup" type="button" aria-label="نسخة احتياطية" title="نسخة احتياطية">⬇</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="page active" id="page-home">
+    <div class="hero"><div class="hero-row"><div><h2>نظرة سريعة على المشروع</h2><p>إدخال يومي سريع، وأقسام تفصيلية اختيارية عند الحاجة.</p></div></div>
+      <div class="hero-actions"><button class="btn btn-primary" type="button" data-module="daily" data-goto="records">＋ تسجيل عمل</button><button class="btn btn-secondary" type="button" data-module="issues" data-goto="records">＋ إضافة معوق</button></div>
+    </div>
+    <section class="panel"><div class="panel-head"><h2>تصفية المؤشرات</h2><span class="muted">اختيارية</span></div>
+      <div class="filters-row"><select class="control" id="dashProject"></select><select class="control" id="dashPeriod"><option value="all">كل الفترات</option><option value="month">هذا الشهر</option><option value="30">آخر 30 يومًا</option></select></div>
+    </section>
+    <div class="metrics" id="dashboardMetrics"></div>
+    <div class="chart-grid">
+      <section class="panel"><div class="panel-head"><h2>حالات الأعمال اليومية</h2></div><div id="statusChart"></div></section>
+      <section class="panel"><div class="panel-head"><h2>إنجاز آخر 7 أعمال</h2></div><div class="trend" id="progressTrend"></div></section>
+    </div>
+    <section class="panel"><div class="panel-head"><h2>آخر ما تم تسجيله</h2><button class="btn btn-outline btn-sm" type="button" data-goto="records">كل السجلات</button></div><div class="record-list" id="recentRecords"></div></section>
+    <section class="panel"><div class="panel-head"><h2>نصائح سريعة</h2></div><p class="muted">سجل العمل اليومي هو الأساسي. أقسام العمالة والمواد والفحوصات والخطة اختيارية ولا يلزم استخدامها يوميًا.</p><div class="privacy">البيانات تُحفظ على هذا الجهاز والمتصفح فقط. استخدم النسخ الاحتياطي دوريًا، ولا ترفع ملفات السجلات إلى مستودع GitHub.</div></section>
+  </section>
+
+  <section class="page" id="page-records">
+    <h2 class="section-title">سجلات المشروع</h2><p class="section-sub">ابدأ بـ«الأعمال اليومية» فقط. افتح سجلًا تفصيليًا عند الحاجة إليه.</p>
+    <div class="module-grid" id="moduleGrid"></div>
+    <section class="panel" id="modulePanel">
+      <div class="panel-head"><div><h2 id="moduleTitle">الأعمال اليومية</h2><div class="muted" id="moduleHint"></div></div><span class="badge badge-blue" id="moduleCount">0 سجل</span></div>
+      <form id="dynamicForm"></form>
+    </section>
+    <section class="panel"><div class="panel-head"><h2 id="recordsHeading">السجلات المحفوظة</h2></div>
+      <div class="filters-row"><input class="control" id="recordSearch" type="search" placeholder="بحث سريع"><select class="control" id="recordStatus"></select></div>
+      <div class="record-list" id="recordList"></div>
+    </section>
+  </section>
+
+  <section class="page" id="page-reports">
+    <h2 class="section-title">التقارير والتصدير</h2><p class="section-sub">اختر الفترة والسجل، ثم نزّل CSV لفتحه في Excel أو اطبع التقرير واحفظه PDF.</p>
+    <section class="panel"><div class="panel-head"><h2>إعداد التقرير</h2></div>
+      <div class="report-tools">
+        <div class="field"><label for="reportModule">القسم</label><select class="control" id="reportModule"></select></div>
+        <div class="field"><label for="reportProject">المشروع / الموقع</label><select class="control" id="reportProject"></select></div>
+        <div class="field"><label for="reportFrom">من تاريخ</label><input class="control" id="reportFrom" type="date"></div>
+        <div class="field"><label for="reportTo">إلى تاريخ</label><input class="control" id="reportTo" type="date"></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" id="runReport" type="button">عرض التقرير</button><button class="btn btn-secondary" id="exportCsv" type="button">تنزيل CSV</button><button class="btn btn-outline" id="printPdf" type="button">طباعة / حفظ PDF</button></div>
+      <p class="form-note">في شاشة الطباعة على الجوال اختر «حفظ كملف PDF» من خيارات الطباعة.</p>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>نتيجة التقرير</h2><span class="badge badge-blue" id="reportCount">0 سجل</span></div><div id="reportList" class="report-list"></div></section>
+  </section>
+
+  <section class="page" id="page-settings">
+    <h2 class="section-title">النسخ الاحتياطي والخصوصية</h2><p class="section-sub">لا يوجد تسجيل دخول أو خادم؛ البيانات محفوظة محليًا على هذا المتصفح.</p>
+    <section class="panel"><div class="panel-head"><h2>حماية بياناتك</h2></div><div class="privacy">نزّل نسخة JSON احتياطية قبل تغيير الهاتف أو تنظيف بيانات المتصفح. ملف JSON يعيد البيانات إلى الموقع، وملفات CSV مناسبة للفتح في Excel. لا ترفع ملفات JSON/CSV الشخصية إلى GitHub.</div>
+      <div class="form-actions"><button class="btn btn-primary" id="backupAll" type="button">تنزيل نسخة كاملة JSON</button><button class="btn btn-secondary" id="restoreAll" type="button">استعادة نسخة JSON</button><input id="restoreInput" class="hidden" type="file" accept="application/json,.json"></div>
+      <div class="form-actions"><button class="btn btn-outline" id="exportAllCsv" type="button">تصدير ملخص CSV</button><button class="btn btn-outline" id="printAllPdf" type="button">تقرير شامل PDF</button></div>
+      <p class="save-note">عدد السجلات المحفوظة: <strong id="totalSaved">0</strong>. يُنصح بحفظ نسخة احتياطية بعد كل فترة عمل.</p>
+    </section>
+    <section class="panel danger-zone"><div class="panel-head"><h2>إعادة ضبط البيانات</h2></div><p class="muted">هذا يحذف كل السجلات المحفوظة من هذا المتصفح فقط. نزّل النسخة الاحتياطية أولًا إذا كنت تحتاجها.</p><button class="btn btn-danger" id="clearAll" type="button">حذف جميع البيانات من هذا الجهاز</button></section>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="التنقل"><button class="nav-btn active" type="button" data-page="home"><span class="ico">⌂</span><span>الرئيسية</span></button><button class="nav-btn" type="button" data-page="records"><span class="ico">＋</span><span>إدخال / سجلات</span></button><button class="nav-btn" type="button" data-page="reports"><span class="ico">▤</span><span>تقارير</span></button><button class="nav-btn" type="button" data-page="settings"><span class="ico">⚙</span><span>البيانات</span></button></nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><div id="printArea"></div>
+<script>
+(() => {
+'use strict';
+const KEY='electrical_supervisor_pro_v2';
+const OLD_KEY='arena_electrical_supervisor_mobile_v1';
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const lists={
+ systems:['إنارة','قوى ومخارج','لوحات كهربائية','كابلات','تمديدات','تأريض','مانع صواعق','تيار خفيف','إنذار حريق','اختبارات وتشغيل','مولدات','محولات','أخرى'],
+ units:['عدد','نقطة','متر','متر طولي','متر مربع','مجموعة','لوحة','دائرة','رول','ساعة','أخرى'],
+ workStatus:['مخطط','جارٍ التنفيذ','مكتمل','متأخر','متوقف','ملغي'],
+ specialties:['كهربائي','فني كهرباء','فني كابلات','فني لوحات','فني إنذار حريق','فني تيار خفيف','مساعد كهربائي','عامل','مشغل معدات','مهندس','أخرى'],
+ shifts:['اعتيادي','إضافي','مناوبة','وردية ليلية','وردية 12 ساعة','أخرى'],
+ movements:['طلب','استلام','صرف','إرجاع'],
+ supply:['لم يطلب','بانتظار الاعتماد','تم الطلب','جزئي','مكتمل','متأخر','غير متوفر','مرفوض'],
+ inspection:['قيد الفحص','مقبول','مقبول مع ملاحظات','مرفوض','غير منطبق'],
+ obstacles:['مواد','عمالة','معدات','مخططات','اعتماد أو استفسار فني','تنسيق','تصريح أو دخول','سلامة','جودة أو فحص','موقع أو أعمال مدنية','أخرى'],
+ priority:['عاجل','مرتفع','متوسط','منخفض'],
+ issueStatus:['مفتوح','قيد المعالجة','مغلق','مؤجل','ملغي']
+};
+const configs={
+ daily:{title:'الأعمال اليومية',icon:'⚡',hint:'السجل الأساسي. صف واحد لكل نشاط مهم، ويمكن ترك التفاصيل غير المتاحة فارغة.',collection:'daily',dateKey:'date',statusKey:'status',titleKey:'activity',subtitleKeys:['date','project','system'],detailKeys:['unit','planned','actual','progress','workers','hours'],noteKey:'note',fields:[
+  {key:'date',label:'التاريخ',type:'date',required:true,default:'today'},
+  {key:'project',label:'المشروع / الموقع',type:'text',placeholder:'مثال: مشروع كذا — المنطقة A',full:true},
+  {key:'system',label:'النظام الكهربائي',type:'select',options:lists.systems},
+  {key:'status',label:'حالة العمل',type:'select',options:lists.workStatus,default:'جارٍ التنفيذ'},
+  {key:'activity',label:'النشاط المنفذ',type:'textarea',required:true,full:true,placeholder:'اكتب باختصار ما تم إنجازه'},
+  {key:'unit',label:'الوحدة',type:'select',options:lists.units},
+  {key:'workers',label:'عدد العمال',type:'number',step:'1'},
+  {key:'planned',label:'الكمية المخططة',type:'number',step:'any'},
+  {key:'actual',label:'الكمية المنفذة',type:'number',step:'any'},
+  {key:'progress',label:'نسبة الإنجاز',type:'computed',compute:'progress',full:true},
+  {key:'hours',label:'ساعات العمل الإجمالية',type:'number',step:'0.25'},
+  {key:'note',label:'ملاحظة مختصرة (مواد / فحص / عائق)',type:'textarea',full:true}
+ ]},
+ labor:{title:'العمالة والفنيون',icon:'👷',hint:'اختياري: استخدمه فقط عندما تحتاج تفاصيل الحضور لكل عامل.',collection:'labor',dateKey:'date',titleKey:'worker',subtitleKeys:['date','project','activity'],statusKey:'specialty',detailKeys:['shift','start','end','hoursCalc'],noteKey:'note',fields:[
+  {key:'date',label:'التاريخ',type:'date',required:true,default:'today'},
+  {key:'project',label:'المشروع / الموقع',type:'text'},
+  {key:'activity',label:'النشاط',type:'text',full:true},
+  {key:'worker',label:'اسم العامل',type:'text',required:true},
+  {key:'specialty',label:'التخصص',type:'select',options:lists.specialties},
+  {key:'shift',label:'نوع الدوام',type:'select',options:lists.shifts},
+  {key:'start',label:'وقت الحضور',type:'time'},
+  {key:'end',label:'وقت الانصراف',type:'time'},
+  {key:'hoursCalc',label:'ساعات العمل (محسوبة)',type:'computed',compute:'hours',full:true},
+  {key:'note',label:'ملاحظة',type:'textarea',full:true}
+ ]},
+ materials:{title:'المواد والمعدات',icon:'📦',hint:'اختياري: سجّل الطلب أو الحركة عند الحاجة، وليس كل قطعة يوميًا.',collection:'materials',dateKey:'date',titleKey:'material',subtitleKeys:['date','project','movement'],statusKey:'supplyStatus',detailKeys:['spec','unit','requested','received','used','remaining','source'],noteKey:'note',fields:[
+  {key:'date',label:'التاريخ',type:'date',required:true,default:'today'},
+  {key:'project',label:'المشروع / الموقع',type:'text'},
+  {key:'movement',label:'نوع الحركة',type:'select',options:lists.movements},
+  {key:'supplyStatus',label:'حالة التوريد',type:'select',options:lists.supply},
+  {key:'material',label:'اسم المادة',type:'text',required:true,full:true},
+  {key:'spec',label:'المواصفة أو المقاس',type:'text'},
+  {key:'unit',label:'الوحدة',type:'select',options:lists.units},
+  {key:'requested',label:'الكمية المطلوبة',type:'number',step:'any'},
+  {key:'received',label:'الكمية المستلمة',type:'number',step:'any'},
+  {key:'used',label:'الكمية المستخدمة',type:'number',step:'any'},
+  {key:'remaining',label:'المتبقي في هذا السجل',type:'computed',compute:'remaining'},
+  {key:'source',label:'المورد / المستودع',type:'text'},
+  {key:'note',label:'ملاحظة',type:'textarea',full:true}
+ ]},
+ inspections:{title:'الفحوصات والاستلام',icon:'🧾',hint:'اختياري: متابعة طلبات الفحص والنتيجة والإجراء المطلوب.',collection:'inspections',dateKey:'date',titleKey:'description',subtitleKeys:['date','project','requestNo'],statusKey:'result',detailKeys:['system','owner','reinspect','retest'],noteKey:'note',fields:[
+  {key:'date',label:'التاريخ',type:'date',required:true,default:'today'},
+  {key:'project',label:'المشروع / الموقع',type:'text'},
+  {key:'requestNo',label:'رقم طلب الفحص',type:'text'},
+  {key:'system',label:'النظام / البند',type:'select',options:lists.systems},
+  {key:'description',label:'وصف الفحص',type:'textarea',required:true,full:true},
+  {key:'result',label:'نتيجة الفحص',type:'select',options:lists.inspection},
+  {key:'reinspect',label:'موعد إعادة الفحص',type:'date'},
+  {key:'retest',label:'نتيجة إعادة الفحص',type:'select',options:lists.inspection},
+  {key:'action',label:'الإجراء المطلوب',type:'textarea',full:true},
+  {key:'owner',label:'المسؤول عن التنفيذ',type:'text'},
+  {key:'note',label:'ملاحظات / رقم محضر',type:'textarea',full:true}
+ ]},
+ issues:{title:'المعوقات والمشاكل',icon:'🚧',hint:'سجّل العائق فقط إذا احتاج مسؤولًا أو تاريخ متابعة.',collection:'issues',dateKey:'date',titleKey:'description',subtitleKeys:['date','project','type'],statusKey:'status',detailKeys:['impact','priority','owner','due'],noteKey:'note',fields:[
+  {key:'date',label:'تاريخ التسجيل',type:'date',required:true,default:'today'},
+  {key:'project',label:'المشروع / الموقع',type:'text'},
+  {key:'type',label:'نوع المعوق',type:'select',options:lists.obstacles},
+  {key:'priority',label:'الأولوية',type:'select',options:lists.priority},
+  {key:'description',label:'وصف المشكلة',type:'textarea',required:true,full:true},
+  {key:'impact',label:'أثرها على العمل',type:'text',full:true},
+  {key:'owner',label:'المسؤول عن الحل',type:'text'},
+  {key:'due',label:'تاريخ الاستحقاق',type:'date'},
+  {key:'status',label:'الحالة',type:'select',options:lists.issueStatus,default:'مفتوح'},
+  {key:'action',label:'الإجراء المطلوب',type:'textarea',full:true},
+  {key:'note',label:'ملاحظة / دليل إغلاق',type:'textarea',full:true}
+ ]},
+ plan:{title:'خطة العمل',icon:'🗓️',hint:'اختياري: خطط للأنشطة المهمة وتابع الموعد والكمية المستهدفة.',collection:'plan',dateKey:'start',statusKey:'status',titleKey:'activity',subtitleKeys:['project','start','end'],detailKeys:['priority','owner','target','actual','progress'],noteKey:'delayReason',fields:[
+  {key:'start',label:'تاريخ البداية المستهدف',type:'date'},
+  {key:'end',label:'تاريخ النهاية المستهدف',type:'date'},
+  {key:'project',label:'المشروع / الموقع',type:'text',full:true},
+  {key:'activity',label:'النشاط المخطط',type:'textarea',required:true,full:true},
+  {key:'priority',label:'الأولوية',type:'select',options:lists.priority},
+  {key:'owner',label:'المسؤول',type:'text'},
+  {key:'target',label:'الكمية المستهدفة',type:'number',step:'any'},
+  {key:'actual',label:'الكمية المنفذة',type:'number',step:'any'},
+  {key:'progress',label:'نسبة التقدم',type:'computed',compute:'progress',full:true},
+  {key:'status',label:'الحالة',type:'select',options:lists.workStatus,default:'مخطط'},
+  {key:'delayReason',label:'سبب التأخير / ملاحظة',type:'textarea',full:true}
+ ]}
+};
+const moduleOrder=['daily','labor','materials','inspections','issues','plan'];
+let state=loadState();let currentModule='daily';let editingId='';let toastTimer;
+function emptyData(){return {daily:[],labor:[],materials:[],inspections:[],issues:[],plan:[]}}
+function loadState(){
+ try{const current=JSON.parse(localStorage.getItem(KEY)||'null');if(current){const base=emptyData();for(const k of Object.keys(base))if(Array.isArray(current[k]))base[k]=current[k];return base;}}
+ catch(e){console.warn('تعذر قراءة البيانات المحفوظة',e)}
+ // Migrate records from the earlier mobile-only prototype if present.
+ try{const old=JSON.parse(localStorage.getItem(OLD_KEY)||'null');if(old){const migrated=emptyData();if(Array.isArray(old.daily))migrated.daily=old.daily.map(r=>({...r}));if(Array.isArray(old.followups))migrated.issues=old.followups.map(r=>({id:r.id||makeId(),date:r.date||today(),project:r.project||'',type:r.type||'أخرى',description:r.details||'',impact:'',priority:'متوسط',owner:r.owner||'',due:r.due||'',status:r.status==='مكتمل'?'مغلق':r.status==='قيد المتابعة'?'قيد المعالجة':r.status||'مفتوح',action:'',note:r.note||''}));localStorage.setItem(KEY,JSON.stringify(migrated));return migrated;}}
+ catch(e){console.warn('تعذر ترحيل البيانات القديمة',e)}
+ return emptyData();
+}
+function makeId(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));renderAll();return true}catch(e){toast('لم يتم الحفظ؛ مساحة المتصفح قد تكون ممتلئة. نزّل نسخة احتياطية.');return false}}
+function toast(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function n(v){const x=Number(v);return Number.isFinite(x)?x:0}
+function fmt(v,d=0){return new Intl.NumberFormat('en-US',{maximumFractionDigits:d}).format(n(v))}
+function fmtDate(v){if(!v)return '';const d=new Date(v+'T00:00:00');return Number.isNaN(d.getTime())?v:new Intl.DateTimeFormat('ar-SA',{day:'numeric',month:'short',year:'numeric'}).format(d)}
+function moduleRecords(key){return state[key]||[]}
+function computeValue(moduleKey,fieldKey,get){
+ const mod=configs[moduleKey];const field=mod.fields.find(f=>f.key===fieldKey);if(!field||field.type!=='computed')return '';
+ if(field.compute==='progress'){const target=n(get(moduleKey==='plan'?'target':'planned'));const actualRaw=get('actual');if(!target||actualRaw==='')return '';return Math.round((n(actualRaw)/target)*100)}
+ if(field.compute==='remaining'){const received=get('received'),used=get('used');if(received===''&&used==='')return '';return n(received)-n(used)}
+ if(field.compute==='hours'){const start=get('start'),end=get('end');if(!start||!end)return '';const toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};return (((toMin(end)-toMin(start)+1440)%1440)/60).toFixed(2).replace(/\.00$/,'')}
+ return '';
+}
+function fieldValueFromRecord(key,record,field){if(field.type==='computed'){const val=record[field.key];return val===undefined||val===null||val===''?'':field.compute==='progress'?`${val}%`:String(val)}return record[field.key]??''}
+function fieldMarkup(f,value=''){
+ const id='field_'+f.key;const optional=f.required?'':' <span class="optional">اختياري</span>';const label=`<label for="${id}">${esc(f.label)}${f.required?' <span class="required">*</span>':optional}</label>`;const full=f.full?' full':'';
+ if(f.type==='computed')return `<div class="field${full}">${label}<div class="calc-box" data-computed="${esc(f.key)}">—</div></div>`;
+ const req=f.required?' required':'';const placeholder=f.placeholder?` placeholder="${esc(f.placeholder)}"`:'';
+ if(f.type==='textarea')return `<div class="field${full}">${label}<textarea class="control control-area" id="${id}" name="${esc(f.key)}" maxlength="1000"${req}${placeholder}>${esc(value)}</textarea></div>`;
+ if(f.type==='select'){
+   const options=f.options||[];let opts=`<option value="">اختر (اختياري)</option>`;
+   options.forEach(o=>opts+=`<option value="${esc(o)}"${String(value)===o?' selected':''}>${esc(o)}</option>`);
+   if(!value&&f.default)opts=opts.replace(`value="${esc(f.default)}"`,`value="${esc(f.default)}" selected`);
+   return `<div class="field${full}">${label}<select class="control" id="${id}" name="${esc(f.key)}"${req}>${opts}</select></div>`;
+ }
+ const type=f.type==='computed'?'text':f.type;const step=f.step?` step="${esc(f.step)}"`:'';const min=f.type==='number'?' min="0"':'';const dir=f.type==='date'||f.type==='time'?' dir="ltr"':'';
+ return `<div class="field${full}">${label}<input class="control" id="${id}" name="${esc(f.key)}" type="${esc(type)}" value="${esc(value)}"${f.type==='number'?' inputmode="decimal"':''}${step}${min}${dir}${req}${placeholder}${f.maxlength?` maxlength="${f.maxlength}"`:''}></div>`;
+}
+function showModule(key,record=null){currentModule=key;editingId=record?.id||'';const cfg=configs[key];
+ document.getElementById('moduleTitle').textContent=cfg.title+(editingId?' — تعديل':'');document.getElementById('moduleHint').textContent=cfg.hint;document.getElementById('recordsHeading').textContent='سجلات '+cfg.title;document.getElementById('moduleCount').textContent=moduleRecords(key).length+' سجل';moduleFilterOptions(key);
+ document.querySelectorAll('.module-card').forEach(b=>b.classList.toggle('active',b.dataset.module===key));
+ const form=document.getElementById('dynamicForm');const fields=cfg.fields.map(f=>fieldMarkup(f,record?fieldValueFromRecord(key,record,f):f.default==='today'?today():f.default||'')).join('');
+ form.innerHTML=`<div class="field-grid">${fields}</div><div class="form-actions"><button class="btn btn-primary" type="submit">${editingId?'حفظ التعديل':'حفظ السجل'}</button><button class="btn btn-outline hidden" id="cancelEdit" type="button">إلغاء</button></div><p class="form-note">الخانات غير الموسومة بنجمة اختيارية. الخانات المحسوبة لا تحتاج إدخالًا يدويًا.</p>`;
+ if(editingId){const btn=document.getElementById('cancelEdit');btn.classList.remove('hidden');btn.addEventListener('click',()=>showModule(key));}
+ form.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>refreshComputed(key,form)));
+ form.onsubmit=e=>{e.preventDefault();saveForm(key,form)};
+ refreshComputed(key,form);renderModuleList();
+}
+function refreshComputed(key,form){const cfg=configs[key];const get=k=>form.elements[k]?.value??'';cfg.fields.filter(f=>f.type==='computed').forEach(f=>{const box=form.querySelector(`[data-computed="${f.key}"]`);if(!box)return;const value=computeValue(key,f.key,get);if(value===''){box.textContent='—';return;}box.textContent=f.compute==='progress'?`${value}%`:f.compute==='hours'?`${value} ساعة`:fmt(value,2);});}
+function saveForm(key,form){const cfg=configs[key];const record={id:editingId||makeId(),_updated:Date.now()};cfg.fields.forEach(f=>{if(f.type==='computed')record[f.key]=computeValue(key,f.key,k=>form.elements[k]?.value??'');else record[f.key]=form.elements[f.key]?.value??'';});
+ for(const f of cfg.fields.filter(x=>x.required)){if(!String(record[f.key]??'').trim()){toast(`أكمل خانة: ${f.label}`);form.elements[f.key]?.focus();return;}}
+ const arr=moduleRecords(key);if(editingId){state[key]=arr.map(r=>r.id===editingId?record:r);toast('تم تحديث السجل.')}else{state[key]=[record,...arr];toast('تم حفظ السجل.')};editingId='';if(save()){showModule(key);}
+}
+function moduleTitleValue(key,r){const cfg=configs[key];return String(r[cfg.titleKey]||cfg.title)}
+function statusClass(value){if(['مكتمل','مقبول','مغلق'].includes(value))return 'badge-green';if(['جارٍ التنفيذ','قيد المعالجة','قيد الفحص','جزئي'].includes(value))return 'badge-blue';if(['متأخر','مرفوض','مفتوح','غير متوفر'].includes(value))return 'badge-red';if(['عاجل','مرتفع','مقبول مع ملاحظات'].includes(value))return 'badge-amber';if(['متوقف','ملغي','مؤجل'].includes(value))return 'badge-gray';return 'badge-purple'}
+function recordCard(key,r){const cfg=configs[key];const card=document.createElement('article');card.className='record-card';const top=document.createElement('div');top.className='record-top';const title=document.createElement('div');title.className='record-title';title.textContent=moduleTitleValue(key,r)||cfg.title;top.append(title);const stateKey=cfg.statusKey;const stateVal=stateKey?r[stateKey]:'';if(stateVal){const badge=document.createElement('span');badge.className='badge '+statusClass(stateVal);badge.textContent=stateVal;top.append(badge)}card.append(top);
+ const sub=document.createElement('div');sub.className='record-sub';sub.textContent=cfg.subtitleKeys.map(k=>r[k]?(k==='date'||k==='start'||k==='end'||k==='due'?fmtDate(r[k]):r[k]):'').filter(Boolean).join(' · ');card.append(sub);
+ const chips=document.createElement('div');chips.className='chips';(cfg.detailKeys||[]).forEach(k=>{const v=r[k];if(v===undefined||v===null||v==='')return;let label=configs[key].fields.find(f=>f.key===k)?.label||k;if(k==='progress')label='الإنجاز';let shown=k==='progress'?`${v}%`:String(v);const ch=document.createElement('span');ch.className='chip';ch.textContent=`${label}: ${shown}`;chips.append(ch)});if(chips.childNodes.length)card.append(chips);
+ if(cfg.noteKey&&r[cfg.noteKey]){const note=document.createElement('div');note.className='record-note';note.textContent=r[cfg.noteKey];card.append(note)}
+ const actions=document.createElement('div');actions.className='record-actions';const edit=document.createElement('button');edit.className='btn btn-secondary btn-sm';edit.type='button';edit.textContent='تعديل';edit.addEventListener('click',()=>showModule(key,r));const del=document.createElement('button');del.className='btn btn-danger btn-sm';del.type='button';del.textContent='حذف';del.addEventListener('click',()=>deleteRecord(key,r.id));actions.append(edit,del);card.append(actions);return card;
+}
+function deleteRecord(key,id){if(!confirm('هل تريد حذف هذا السجل؟'))return;state[key]=moduleRecords(key).filter(r=>r.id!==id);save();toast('تم حذف السجل.')}
+function moduleFilterOptions(key){const cfg=configs[key];const select=document.getElementById('recordStatus');select.replaceChildren();const all=document.createElement('option');all.value='الكل';all.textContent='كل الحالات';select.append(all);let values=[];if(cfg.statusKey){const f=cfg.fields.find(x=>x.key===cfg.statusKey);values=f?.options||[]}values.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;select.append(o)});}
+function renderModuleList(){const list=document.getElementById('recordList');list.replaceChildren();const q=document.getElementById('recordSearch').value.trim().toLowerCase();const filter=document.getElementById('recordStatus').value||'الكل';let rows=[...moduleRecords(currentModule)].sort((a,b)=>(b.date||b.start||'').localeCompare(a.date||a.start||'')||(b._updated||0)-(a._updated||0));rows=rows.filter(r=>{const text=Object.values(r).filter(v=>typeof v==='string').join(' ').toLowerCase();return(!q||text.includes(q))&&(filter==='الكل'||r[configs[currentModule].statusKey]===filter)});if(!rows.length){const box=document.createElement('div');box.className='empty';box.innerHTML=moduleRecords(currentModule).length?'<strong>لا توجد نتائج</strong>عدّل البحث أو الحالة.':`<strong>لا توجد سجلات في ${esc(configs[currentModule].title)}</strong>استخدم النموذج أعلاه عند الحاجة.`;list.append(box);return;}rows.forEach(r=>list.append(recordCard(currentModule,r)));}
+function setModule(key){showModule(key);go('records');}
+function buildModuleGrid(){const grid=document.getElementById('moduleGrid');grid.replaceChildren();moduleOrder.forEach(key=>{const cfg=configs[key],b=document.createElement('button');b.type='button';b.className='module-card';b.dataset.module=key;b.innerHTML=`<div class="module-ico">${cfg.icon}</div><div class="module-name">${esc(cfg.title)}</div><div class="module-count">${moduleRecords(key).length} سجل</div>`;b.addEventListener('click',()=>showModule(key));grid.append(b)});}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.module)showModule(b.dataset.module);go(b.dataset.goto)}));
+document.getElementById('recordSearch').addEventListener('input',renderModuleList);document.getElementById('recordStatus').addEventListener('change',renderModuleList);
+function periodOK(record,cfg,period){if(period==='all')return true;const key=cfg.dateKey;const date=record[key]||record.date||record.start||'';if(!date)return true;if(period==='month')return date.slice(0,7)===today().slice(0,7);const cutoff=new Date();cutoff.setDate(cutoff.getDate()-Number(period));const d=new Date(date+'T00:00:00');return d>=new Date(cutoff.getFullYear(),cutoff.getMonth(),cutoff.getDate())}
+function projectOK(record,project){return project==='الكل'||!project||record.project===project}
+function projectNames(){const set=new Set();moduleOrder.forEach(k=>moduleRecords(k).forEach(r=>{if(r.project)set.add(r.project)}));return [...set].sort((a,b)=>a.localeCompare(b,'ar'))}
+function setOptions(select,values,first){const current=select.value;select.replaceChildren();const o=document.createElement('option');o.value=first;o.textContent=first;select.append(o);values.forEach(v=>{const item=document.createElement('option');item.value=v;item.textContent=v;select.append(item)});if([...select.options].some(x=>x.value===current))select.value=current;}
+function refreshProjectFilters(){const projects=projectNames();setOptions(document.getElementById('dashProject'),projects,'كل المشاريع');setOptions(document.getElementById('reportProject'),projects,'كل المشاريع');}
+function activeRows(key){const project=document.getElementById('dashProject').value||'كل المشاريع';const period=document.getElementById('dashPeriod').value||'all';return moduleRecords(key).filter(r=>projectOK(r,project)&&periodOK(r,configs[key],period))}
+function metric(label,value){const el=document.createElement('div');el.className='metric';const l=document.createElement('div');l.className='metric-label';l.textContent=label;const v=document.createElement('div');v.className='metric-value';v.textContent=value;el.append(l,v);return el}
+function renderDashboard(){refreshProjectFilters();const box=document.getElementById('dashboardMetrics');box.replaceChildren();const daily=activeRows('daily'),issues=activeRows('issues'),inspections=activeRows('inspections'),labor=activeRows('labor'),plan=activeRows('plan');const complete=daily.filter(r=>r.status==='مكتمل').length,doing=daily.filter(r=>r.status==='جارٍ التنفيذ').length;const progresses=daily.map(r=>r.progress).filter(v=>v!==''&&v!==null&&v!==undefined).map(Number);const avg=progresses.length?Math.round(progresses.reduce((a,b)=>a+b,0)/progresses.length)+'%':'—';const open=issues.filter(r=>['مفتوح','قيد المعالجة'].includes(r.status)).length;const rejected=inspections.filter(r=>r.result==='مرفوض').length;const hours=labor.reduce((s,r)=>s+n(r.hoursCalc),0);const latePlan=plan.filter(r=>r.end&&r.end<today()&&!['مكتمل','ملغي'].includes(r.status)).length;const lateDaily=daily.filter(r=>r.status==='متأخر').length;
+ [['الأعمال اليومية',fmt(daily.length)],['المكتملة',fmt(complete)],['قيد التنفيذ',fmt(doing)],['المتأخرة',fmt(lateDaily)],['متوسط الإنجاز',avg],['المعوقات المفتوحة',fmt(open)],['الفحوصات المرفوضة',fmt(rejected)],['ساعات العمالة التفصيلية',fmt(hours,2)]].forEach(x=>box.append(metric(x[0],x[1])));
+ renderStatusChart(daily);renderTrend(daily);renderRecent();document.getElementById('totalSaved').textContent=fmt(moduleOrder.reduce((s,k)=>s+moduleRecords(k).length,0));
+ const overduePlan=latePlan?`${latePlan} نشاط/أنشطة في الخطة تجاوزت موعد النهاية.`:'لا توجد أنشطة خطة متأخرة.';const p=document.getElementById('planLateHint');if(p)p.textContent=overduePlan;
+}
+function renderStatusChart(rows){const box=document.getElementById('statusChart');box.replaceChildren();const statuses=lists.workStatus.filter(s=>s!=='ملغي');const counts=statuses.map(s=>[s,rows.filter(r=>r.status===s).length]);const max=Math.max(1,...counts.map(x=>x[1]));counts.forEach(([s,count])=>{const row=document.createElement('div');row.className='chart-row';const label=document.createElement('span');label.textContent=s;const track=document.createElement('div');track.className='chart-track';const bar=document.createElement('div');bar.className='chart-fill'+(s==='متأخر'?' red':s==='جارٍ التنفيذ'?' blue':'');bar.style.width=(count/max*100)+'%';track.append(bar);const numEl=document.createElement('strong');numEl.textContent=String(count);row.append(label,track,numEl);box.append(row)});if(rows.length===0){const hint=document.createElement('p');hint.className='muted';hint.textContent='ستظهر الحالات بعد تسجيل الأعمال.';box.append(hint)}}
+function renderTrend(rows){const box=document.getElementById('progressTrend');box.replaceChildren();const data=[...rows].filter(r=>r.progress!==''&&r.progress!==undefined).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(-7);if(!data.length){const e=document.createElement('div');e.className='empty';e.style.gridColumn='1/-1';e.textContent='أدخل الكميات المخططة والمنفذة لعرض الإنجاز.';box.append(e);return}data.forEach(r=>{const item=document.createElement('div');item.className='trend-item';const val=document.createElement('span');val.className='trend-value';val.textContent=Math.round(Number(r.progress))+'%';const wrap=document.createElement('div');wrap.className='trend-bar-wrap';const bar=document.createElement('div');bar.className='trend-bar';bar.style.height=Math.max(4,Math.min(100,Number(r.progress)))+'%';wrap.append(bar);const label=document.createElement('span');label.className='trend-label';label.textContent=r.date?new Intl.DateTimeFormat('ar-SA',{day:'numeric',month:'numeric'}).format(new Date(r.date+'T00:00:00')):'—';item.append(val,wrap,label);box.append(item)})}
+function renderRecent(){const box=document.getElementById('recentRecords');box.replaceChildren();const rec=[];moduleOrder.forEach(k=>moduleRecords(k).forEach(r=>rec.push({key:k,r})));rec.sort((a,b)=>(b.r.date||b.r.start||'').localeCompare(a.r.date||a.r.start||'')||(b.r._updated||0)-(a.r._updated||0));if(!rec.length){const e=document.createElement('div');e.className='empty';e.innerHTML='<strong>ابدأ بسجل يومي بسيط</strong>الأقسام التفصيلية اختيارية وتُستخدم عند الحاجة فقط.';box.append(e);return}rec.slice(0,4).forEach(({key,r})=>box.append(recordCard(key,r)))}
+document.getElementById('dashProject').addEventListener('change',renderDashboard);document.getElementById('dashPeriod').addEventListener('change',renderDashboard);
+
+function reportRows(){const key=document.getElementById('reportModule').value;const project=document.getElementById('reportProject').value;const from=document.getElementById('reportFrom').value;const to=document.getElementById('reportTo').value;const keys=key==='all'?moduleOrder:[key];const out=[];keys.forEach(k=>moduleRecords(k).forEach(r=>{const cfg=configs[k];const dt=r[cfg.dateKey]||r.date||r.start||'';if(projectOK(r,project)&&( !from||!dt||dt>=from)&&( !to||!dt||dt<=to))out.push({key:k,r,dt})}));out.sort((a,b)=>(b.dt||'').localeCompare(a.dt||''));return out}
+function reportTitle(key,r){return String(r[configs[key].titleKey]||configs[key].title)}
+function renderReport(){const rows=reportRows(),box=document.getElementById('reportList');box.replaceChildren();document.getElementById('reportCount').textContent=rows.length+' سجل';if(!rows.length){const e=document.createElement('div');e.className='empty';e.innerHTML='<strong>لا توجد سجلات ضمن الاختيار</strong>غيّر الفترة أو القسم أو أضف سجلًا.';box.append(e);return}rows.slice(0,200).forEach(({key,r,dt})=>{const el=document.createElement('div');el.className='report-row';const s=r[configs[key].statusKey]||r.result||r.supplyStatus||'';el.innerHTML=`<strong>${esc(configs[key].title)} · ${esc(reportTitle(key,r))}</strong><span>${esc(fmtDate(dt))}${r.project?' · '+esc(r.project):''}${s?' · '+esc(s):''}</span>`;box.append(el)});if(rows.length>200){const note=document.createElement('p');note.className='muted';note.textContent='يُعرض أول 200 سجل هنا؛ التصدير يشمل جميع النتائج.';box.append(note)}}
+function initReportSelect(){const sel=document.getElementById('reportModule');sel.replaceChildren();const all=document.createElement('option');all.value='all';all.textContent='كل الأقسام';sel.append(all);moduleOrder.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=configs[k].title;sel.append(o)});setOptions(document.getElementById('reportProject'),projectNames(),'كل المشاريع');}
+document.getElementById('runReport').addEventListener('click',renderReport);['reportModule','reportProject','reportFrom','reportTo'].forEach(id=>document.getElementById(id).addEventListener('change',renderReport));
+function csv(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function saveBlob(filename,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+function exportCsv(){const rows=reportRows();const key=document.getElementById('reportModule').value;let header,data;if(key!=='all'){const cfg=configs[key];header=cfg.fields.map(f=>f.label);data=rows.map(({r})=>cfg.fields.map(f=>f.type==='computed'?((f.compute==='progress'&&r[f.key]!==''?r[f.key]+'%':r[f.key])??''):r[f.key]??''))}else{header=['القسم','التاريخ','المشروع / الموقع','العنوان','الحالة أو النتيجة','الإنجاز','تفاصيل'];data=rows.map(({key:k,r,dt})=>[configs[k].title,dt,r.project,reportTitle(k,r),r[configs[k].statusKey]||r.result||r.supplyStatus||'',r.progress!==undefined&&r.progress!==''?r.progress+'%':'',Object.entries(r).filter(([kk,v])=>!['id','_updated','date','project','status','result','supplyStatus','progress'].includes(kk)&&v!==''&&v!==undefined).map(([kk,v])=>`${configs[k].fields.find(f=>f.key===kk)?.label||kk}: ${v}`).join(' | ')])}const text='\uFEFF'+[header,...data].map(row=>row.map(csv).join(',')).join('\r\n');saveBlob('تقرير_الكهرباء_'+today()+'.csv',text,'text/csv;charset=utf-8');toast('تم تجهيز ملف CSV للتنزيل.')}
+document.getElementById('exportCsv').addEventListener('click',exportCsv);document.getElementById('exportAllCsv').addEventListener('click',()=>{document.getElementById('reportModule').value='all';document.getElementById('reportFrom').value='';document.getElementById('reportTo').value='';document.getElementById('reportProject').value='كل المشاريع';exportCsv()});
+function printReport(){const rows=reportRows();const key=document.getElementById('reportModule').value;const title=key==='all'?'تقرير شامل — متابعة مشروع الكهرباء':configs[key].title;const from=document.getElementById('reportFrom').value,to=document.getElementById('reportTo').value,project=document.getElementById('reportProject').value;let html=`<h1>${esc(title)}</h1><div class="print-meta">تاريخ الطباعة: ${esc(fmtDate(today()))} · المشروع: ${esc(project)} · الفترة: ${esc(from?fmtDate(from):'البداية')} — ${esc(to?fmtDate(to):'حتى الآن')} · عدد السجلات: ${rows.length}</div>`;if(!rows.length)html+='<p>لا توجد سجلات ضمن الاختيار.</p>';rows.forEach(({key:k,r,dt})=>{const cfg=configs[k];const badge=r[cfg.statusKey]||r.result||r.supplyStatus||'';const cells=cfg.fields.filter(f=>f.type!=='computed'&&r[f.key]!==''&&r[f.key]!==undefined).map(f=>`<p><b>${esc(f.label)}:</b> ${esc(r[f.key])}</p>`).join('');const calculated=cfg.fields.filter(f=>f.type==='computed'&&r[f.key]!==''&&r[f.key]!==undefined).map(f=>`<p><b>${esc(f.label)}:</b> ${esc(f.compute==='progress'?r[f.key]+'%':r[f.key])}</p>`).join('');html+=`<article class="print-record"><h3>${esc(cfg.title)} — ${esc(reportTitle(k,r))}${badge?' · '+esc(badge):''}</h3><div class="print-columns"><p><b>التاريخ:</b> ${esc(fmtDate(dt))}</p>${r.project?`<p><b>المشروع/الموقع:</b> ${esc(r.project)}</p>`:''}${cells}${calculated}</div></article>`});html+='<div class="print-footer">تم إنشاء التقرير من موقع متابعة مشرف الكهرباء.</div>';document.getElementById('printArea').innerHTML=html;setTimeout(()=>window.print(),100)}
+document.getElementById('printPdf').addEventListener('click',printReport);document.getElementById('printAllPdf').addEventListener('click',()=>{document.getElementById('reportModule').value='all';document.getElementById('reportFrom').value='';document.getElementById('reportTo').value='';document.getElementById('reportProject').value='كل المشاريع';printReport()});
+
+function backup(){const payload={app:'مشرف الكهرباء — متابعة المشاريع',version:2,exportedAt:new Date().toISOString(),data:state};saveBlob('نسخة_احتياطية_الكهرباء_'+today()+'.json',JSON.stringify(payload,null,2),'application/json');toast('تم تنزيل النسخة الاحتياطية.')}
+document.getElementById('quickBackup').addEventListener('click',backup);document.getElementById('backupAll').addEventListener('click',backup);
+document.getElementById('restoreAll').addEventListener('click',()=>document.getElementById('restoreInput').click());document.getElementById('restoreInput').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const obj=JSON.parse(await file.text()),d=obj.data||obj;if(!confirm('سيتم استبدال السجلات الموجودة بهذه النسخة. هل تريد المتابعة؟'))return;const next=emptyData();for(const k of Object.keys(next))if(Array.isArray(d[k]))next[k]=d[k];state=next;if(save())toast('تمت استعادة البيانات.')}catch(err){toast('تعذر قراءة النسخة؛ اختر ملف JSON صادرًا من الموقع.')}finally{e.target.value=''}});
+document.getElementById('clearAll').addEventListener('click',()=>{if(!confirm('سيتم حذف كل السجلات من هذا المتصفح. هل تريد المتابعة؟'))return;if(!confirm('تأكيد أخير: هل نزّلت نسخة احتياطية؟'))return;state=emptyData();save();toast('تم حذف البيانات المحلية.')});
+function renderModuleGrid(){const grid=document.getElementById('moduleGrid');grid.replaceChildren();moduleOrder.forEach(key=>{const cfg=configs[key],btn=document.createElement('button');btn.type='button';btn.className='module-card';btn.dataset.module=key;btn.innerHTML=`<div class="module-ico">${cfg.icon}</div><div class="module-name">${esc(cfg.title)}</div><div class="module-count">${moduleRecords(key).length} سجل</div>`;btn.addEventListener('click',()=>showModule(key));grid.append(btn)});}
+function renderAll(){renderModuleGrid();moduleFilterOptions(currentModule);renderDashboard();renderModuleList();refreshProjectFilters();initReportSelect();renderReport();}
+showModule('daily');renderAll();
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>

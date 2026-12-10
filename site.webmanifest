@@ -1,0 +1,14 @@
+{
+  "name": "مشرف الكهرباء | متابعة المشاريع",
+  "short_name": "مشرف الكهرباء",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6f8",
+  "theme_color": "#16324a",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
