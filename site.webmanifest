@@ -1,0 +1,12 @@
+{
+  "name": "متابعة الموقع — مشرف الكهرباء",
+  "short_name": "متابعة الكهرباء",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#193750",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
